@@ -2,20 +2,20 @@
     "packages": [
         {
             "name": "tivwp/updater",
-            "version": "1.0.10",
-            "version_normalized": "1.0.10.0",
+            "version": "1.1.0",
+            "version_normalized": "1.1.0.0",
             "source": {
                 "type": "git",
-                "url": "https://bitbucket.org/tivwp/tivwp-updater.git",
-                "reference": "c380367c0e30359c16dde53d023208e349257be2"
+                "url": "git@github.com:tivnet/tivwp-updater.git",
+                "reference": "b56922fa1789ca42b626aeae496d39ec6226db96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://bitbucket.org/tivwp/tivwp-updater/get/c380367c0e30359c16dde53d023208e349257be2.zip",
-                "reference": "c380367c0e30359c16dde53d023208e349257be2",
+                "url": "https://api.github.com/repos/tivnet/tivwp-updater/zipball/b56922fa1789ca42b626aeae496d39ec6226db96",
+                "reference": "b56922fa1789ca42b626aeae496d39ec6226db96",
                 "shasum": ""
             },
-            "time": "2020-12-25T19:34:18+00:00",
+            "time": "2026-11-08T21:24:27+00:00",
             "type": "library",
             "installation-source": "dist",
             "license": [
@@ -28,9 +28,9 @@
                 }
             ],
             "description": "Interface to WooCommerce API Manager",
-            "homepage": "https://bitbucket.org/tivwp/tivwp-updater",
             "support": {
-                "source": "https://bitbucket.org/tivwp/tivwp-updater/src/c380367c0e30359c16dde53d023208e349257be2/?at=1.0.10"
+                "source": "https://github.com/tivnet/tivwp-updater/tree/1.1.0",
+                "issues": "https://github.com/tivnet/tivwp-updater/issues"
             },
             "install-path": "../tivwp/updater"
         },

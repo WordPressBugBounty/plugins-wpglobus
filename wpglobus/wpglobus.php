@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: WPGlobus
- * Version: 3.0.6
+ * Version: 3.0.7
  * Plugin URI: https://wordpress.org/plugins/wpglobus/
  * Description: A WordPress Globalization / Multilingual Plugin. Posts, pages, menus, widgets and even custom fields - in multiple languages!
  * Author: TIV.NET INC
@@ -11,7 +11,6 @@
  * Text Domain: wpglobus
  * Domain Path: /languages/
  * Requires at least: 6.9
- * Tested up to: 7.1.2
  * Requires PHP: 7.4
  *
  * Copyright: © TIV.NET INC.
@@ -59,7 +58,7 @@ if ( 0 && defined( 'TIV_GLOBUS_VERSION' ) ) {
 		<div class="notice notice-error">
 			<p>
 				<strong>WPGlobus is inactive.</strong>
-				TIV Globus - its successor - is active and is handling all multilingual features.
+				TIV Globus is active and is handling all multilingual features.
 				Running both at once is not supported, so WPGlobus is standing down.
 			</p>
 			<p>
@@ -73,7 +72,7 @@ if ( 0 && defined( 'TIV_GLOBUS_VERSION' ) ) {
 	return;
 }
 
-define( 'WPGLOBUS_VERSION', '3.0.6' );
+define( 'WPGLOBUS_VERSION', '3.0.7' );
 define( 'WPGLOBUS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'WPGLOBUS_AJAX', 'wpglobus-ajax' );
 
@@ -192,6 +191,13 @@ if (
 ) {
 	require_once dirname( __FILE__ ) . '/vendor/tivwp/updater/updater.php';
 }
+
+/**
+ * Permission check for WPGlobus Plus AJAX requests (protects sites with Plus 7.0.x and older).
+ *
+ * @since 3.0.7
+ */
+require_once dirname( __FILE__ ) . '/includes/class-wpglobus-plus-ajax-guard.php';
 
 /**
  * WPGlobus Post Types

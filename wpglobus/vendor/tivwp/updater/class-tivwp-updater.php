@@ -155,6 +155,14 @@ class TIVWP_Updater {
 
 		$this->initialize_class_variables( $args );
 
+		/**
+		 * Safety hooks run always - also when the updater is off for a version-controlled folder,
+		 * because WP's own auto-update / bulk update could still overwrite it.
+		 *
+		 * @since 1.1.0
+		 */
+		$this->set_safety_hooks();
+
 		// Note: these settings are for a specific plugin, so cannot do it at the loader.
 		$ok_to_run = true;
 
@@ -228,6 +236,177 @@ class TIVWP_Updater {
 
 		add_action( 'shutdown', array( $this, 'action__shutdown' ) );
 
+		// Renewal text in the "update available" row when there is no download package.
+		add_action(
+			'in_plugin_update_message-' . $this->plugin_name,
+			array( $this, 'action__in_plugin_update_message' ),
+			10,
+			2
+		);
+
+	}
+
+	/**
+	 * Hooks that protect the plugin folder. Registered even when the updater does not run.
+	 *
+	 * @since 1.1.0
+	 */
+	protected function set_safety_hooks() {
+
+		// No auto-updates: hide the "Enable auto-updates" link and refuse auto-updates.
+		add_filter( 'plugin_auto_update_setting_html', array( $this, 'filter__plugin_auto_update_setting_html' ), 10, 2 );
+		add_filter( 'auto_update_plugin', array( $this, 'filter__auto_update_plugin' ), PHP_INT_MAX, 2 );
+
+		// Never install over a version-controlled working copy or a linked folder.
+		add_filter( 'upgrader_pre_install', array( $this, 'filter__upgrader_pre_install' ), 10, 2 );
+	}
+
+	/**
+	 * Hide the "Enable auto-updates" link for this plugin.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $html        The HTML of the plugin's auto-update column content.
+	 * @param string $plugin_file Path to the plugin file relative to the plugins directory.
+	 *
+	 * @return string
+	 */
+	public function filter__plugin_auto_update_setting_html( $html, $plugin_file ) {
+		return $plugin_file === $this->plugin_name ? '' : $html;
+	}
+
+	/**
+	 * Never auto-update this plugin, even if the site turned auto-updates on before.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param bool|null $update Whether to update.
+	 * @param object    $item   The update offer.
+	 *
+	 * @return bool|null
+	 */
+	public function filter__auto_update_plugin( $update, $item ) {
+		if ( is_object( $item ) && isset( $item->plugin ) && $item->plugin === $this->plugin_name ) {
+			return false;
+		}
+
+		return $update;
+	}
+
+	/**
+	 * Refuse to install over a version-controlled working copy or a junction / symlink.
+	 * WP deletes the plugin folder before unpacking the new version: that would wipe `.git`
+	 * and uncommitted work, or, through a link, the files of the link's target.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param bool|WP_Error $response   Installation response.
+	 * @param array         $hook_extra Extra arguments passed to hooked filters.
+	 *
+	 * @return bool|WP_Error
+	 */
+	public function filter__upgrader_pre_install( $response, $hook_extra ) {
+		if ( is_wp_error( $response ) || empty( $hook_extra['plugin'] ) || $hook_extra['plugin'] !== $this->plugin_name ) {
+			return $response;
+		}
+
+		$folder = WP_PLUGIN_DIR . '/' . dirname( $this->plugin_name );
+
+		if ( is_dir( $folder . '/.git' ) ) {
+			return new WP_Error(
+				'tivwp_updater_vcs_folder',
+				__( 'This plugin folder is a version-controlled working copy. Update it with your version control system.', 'tivwp-updater' )
+			);
+		}
+
+		if ( self::is_linked_folder( $folder ) ) {
+			return new WP_Error(
+				'tivwp_updater_linked_folder',
+				__( 'This plugin folder is a link to another location. Update it at the link target.', 'tivwp-updater' )
+			);
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Is the last component of the path a symlink or a Windows junction?
+	 * PHP's `is_link()` does not see junctions on Windows, so compare real paths:
+	 * the folder's real path differs from its parent's real path + the folder name.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $folder The folder.
+	 *
+	 * @return bool
+	 */
+	protected static function is_linked_folder( $folder ) {
+		if ( is_link( $folder ) ) {
+			return true;
+		}
+
+		$real        = realpath( $folder );
+		$real_parent = realpath( dirname( $folder ) );
+		if ( false === $real || false === $real_parent ) {
+			return false;
+		}
+
+		$normalize = array( '\\' => '/' );
+		$expected  = strtr( $real_parent, $normalize ) . '/' . basename( $folder );
+
+		return 0 !== strcasecmp( strtr( $real, $normalize ), $expected );
+	}
+
+	/**
+	 * The update offer for this plugin in the `update_plugins` transient, if any.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return object|null
+	 */
+	protected function get_update_offer() {
+		$transient = get_site_transient( 'update_plugins' );
+		if ( is_object( $transient ) && isset( $transient->response[ $this->plugin_name ] ) ) {
+			return (object) $transient->response[ $this->plugin_name ];
+		}
+
+		return null;
+	}
+
+	/**
+	 * Is there an update WP can install with one click (licensed: the server sent a package)?
+	 *
+	 * @since 1.1.0
+	 *
+	 * @return bool
+	 */
+	protected function is_one_click_update_available() {
+		$offer = $this->get_update_offer();
+
+		return $offer && ! empty( $offer->package );
+	}
+
+	/**
+	 * Text after WP's "There is a new version..." in the plugin row.
+	 * Without a package WP says "Automatic update is unavailable for this plugin."
+	 * Add why and where to renew. Also print the server's upgrade notice, if any.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param array  $plugin_data Plugin data.
+	 * @param object $response    The update offer.
+	 */
+	public function action__in_plugin_update_message( $plugin_data, $response ) {
+		$response = (object) $response;
+
+		if ( empty( $response->package ) ) {
+			echo ' <strong>' . esc_html__( 'A current subscription is required for updates.', 'tivwp-updater' ) . '</strong> ';
+			echo '<a href="' . esc_url( $this->url_product ) . '">' . esc_html__( 'Purchase or renew here.', 'tivwp-updater' ) . '</a>';
+		}
+
+		if ( ! empty( $response->upgrade_notice ) ) {
+			echo '<br>' . wp_kses_post( (string) $response->upgrade_notice );
+		}
 	}
 
 	/**
@@ -244,16 +423,10 @@ class TIVWP_Updater {
 
 		/**
 		 * This action will display the License Management Form after the plugin row.
-		 * We need to show it only when there is no information about the upgrade
-		 * already in the transient.
-		 * If we show the form, and WP shows it's "Update available" row, then
-		 * the AJAX and the "updating" spinning icon won't work, and the upgrade will
-		 * process in the background not informing the user about the results.
+		 *
+		 * @see action__after_plugin_row for when the form is hidden.
 		 */
-		$transient = get_site_transient( 'update_plugins' );
-		if ( ! isset( $transient->response[ $this->plugin_name ] ) ) {
-			add_action( 'after_plugin_row', array( $this, 'action__after_plugin_row' ) );
-		}
+		add_action( 'after_plugin_row', array( $this, 'action__after_plugin_row' ) );
 
 	}
 
@@ -280,6 +453,14 @@ class TIVWP_Updater {
 		if ( $this->$key ) {
 			/* @noinspection PhpVariableVariableInspection */
 			update_option( $this->slug . '_' . $key, $this->$key, false );
+		} elseif ( 'notifications' === $key ) {
+			/**
+			 * Cleared notifications must be saved too, or the old message is loaded again
+			 * on the next page and stays forever.
+			 *
+			 * @since 1.1.0
+			 */
+			update_option( $this->slug . '_' . $key, array(), false );
 		}
 
 		/** DO NOT DO IT. This may delete options on "fatal" errors' shutdown.
@@ -316,9 +497,37 @@ class TIVWP_Updater {
 	 * @param string $plugin_file Path to the plugin file, relative to the plugins directory.
 	 */
 	public function action__after_plugin_row( $plugin_file ) {
-		if ( strtolower( basename( dirname( $plugin_file ) ) ) === strtolower( $this->slug ) ) {
-			include dirname( __FILE__ ) . '/includes/license-management-form.php';
+		if ( strtolower( basename( dirname( $plugin_file ) ) ) !== strtolower( $this->slug ) ) {
+			return;
 		}
+
+		/**
+		 * Hide the form only when WP offers a one-click update (licensed: the server sent a package).
+		 * If we show the form next to WP's "Update now" row, then the AJAX and the "updating"
+		 * spinning icon won't work, and the upgrade will process in the background not informing
+		 * the user about the results.
+		 * Without a package ("Automatic update is unavailable") the form must stay: that is
+		 * where a lapsed customer re-activates after renewing.
+		 *
+		 * @since 1.1.0 Before, the form was hidden whenever there was any update offer.
+		 */
+		if ( $this->is_one_click_update_available() ) {
+			return;
+		}
+
+		/**
+		 * Locally "active", but the server sent an update without a package: the license has
+		 * expired or was removed on the server since the last check. Ask once, so the form does not
+		 * say "Active" next to "Automatic update is unavailable". The new status is saved, so this
+		 * does not repeat on every page.
+		 *
+		 * @since 1.1.0
+		 */
+		if ( self::STATUS_ACTIVE === $this->status && $this->get_update_offer() ) {
+			$this->try_to_get_status();
+		}
+
+		include dirname( __FILE__ ) . '/includes/license-management-form.php';
 	}
 
 	/**
@@ -361,12 +570,15 @@ class TIVWP_Updater {
 	 */
 	public function filter__pre_set_site_transient_update_plugins( $transient ) {
 
-		if (
-			// Not our business?
-			empty( $transient->checked[ $this->plugin_name ] )
-			// Do we have data?
-			|| ! $this->is_license_pair_filled_in()
-		) {
+		/**
+		 * Ask the server even without a license key: it answers with the new version and an
+		 * empty package, so WP shows "update available" and our renewal text, without a download.
+		 * Requires a numeric product ID (a product NAME is resolved only through the key).
+		 *
+		 * @since 1.1.0 Before, the check needed a license key and an email.
+		 */
+		if ( empty( $transient->checked[ $this->plugin_name ] ) ) {
+			// Not our business.
 			return $transient;
 		}
 
@@ -506,12 +718,23 @@ class TIVWP_Updater {
 	 * @return stdClass The response.
 	 */
 	protected function get_upgrade_api_response( array $request_parameters ) {
+		/**
+		 * Without a license pair, send no email, no key and no instance:
+		 * - the email defaults to the site admin's address, which must not go to the licensing
+		 *   server unless the user entered it;
+		 * - with an instance but no key, the server takes the "activated" path and then fails on
+		 *   the missing key, instead of answering the anonymous update check.
+		 *
+		 * @since 1.1.0
+		 */
+		$has_license = $this->is_license_pair_filled_in();
+
 		$request_parameters = array_merge(
 			array(
-				'activation_email' => $this->email,
-				'api_key'          => $this->licence_key,
+				'activation_email' => $has_license ? $this->email : '',
+				'api_key'          => $has_license ? $this->licence_key : '',
 				'domain'           => $this->platform,
-				'instance'         => $this->instance,
+				'instance'         => $has_license ? $this->instance : '',
 				'plugin_name'      => $this->plugin_name,
 				'product_id'       => $this->product_id,
 			),
@@ -530,7 +753,7 @@ class TIVWP_Updater {
 			|| ( 200 !== (int) wp_remote_retrieve_response_code( $result ) )
 		) {
 
-			$error_message = '<h3>' . esc_html__( 'Licensing server connection error.', 'tivwp-updater' ) . '</h3>';
+			$error_message = '<h3>' . esc_html( $this->connection_error_message() ) . '</h3>';
 
 			/* @noinspection NotOptimalIfConditionsInspection */
 			if ( is_wp_error( $result ) ) {
@@ -690,7 +913,7 @@ class TIVWP_Updater {
 						self::KEY_ERROR => implode(
 							' ',
 							array(
-								__( 'Licensing server connection error.', 'tivwp-updater' ),
+								$this->connection_error_message(),
 								$error_message,
 							)
 						),
@@ -704,7 +927,7 @@ class TIVWP_Updater {
 						self::KEY_ERROR => implode(
 							' ',
 							array(
-								__( 'Licensing server connection error.', 'tivwp-updater' ),
+								$this->connection_error_message(),
 								$result['response']['code'] . ' - '
 								. $result['response']['message'],
 							)
@@ -722,6 +945,29 @@ class TIVWP_Updater {
 		 * @noinspection PhpComposerExtensionStubsInspection
 		 */
 		return json_decode( $response_body, true );
+	}
+
+	/**
+	 * "Could not connect" message that names the server, so a site's network admin knows which
+	 * connection to check (firewall, proxy, DNS). Taken from the product URL, e.g. https://wpglobus.com.
+	 *
+	 * @since 1.1.0 Before: "Licensing server connection error."
+	 *
+	 * @return string
+	 */
+	protected function connection_error_message() {
+		$scheme = wp_parse_url( $this->url_product, PHP_URL_SCHEME );
+		$host   = wp_parse_url( $this->url_product, PHP_URL_HOST );
+
+		if ( ! $host ) {
+			return __( 'Licensing server connection error.', 'tivwp-updater' );
+		}
+
+		return sprintf(
+			/* translators: %s: licensing server address, e.g. https://example.com */
+			__( 'Could not connect to the licensing server %s.', 'tivwp-updater' ),
+			( $scheme ? $scheme : 'https' ) . '://' . $host
+		);
 	}
 
 	/**
@@ -778,6 +1024,14 @@ class TIVWP_Updater {
 
 		$key = 'action';
 		$_sk = $this->slug . '_' . $key;
+
+		// A button was pressed, but the key or the email is missing: say so instead of staying silent.
+		if ( isset( $form_data[ $_sk ] ) && ! ( $this->licence_key && $this->email ) ) {
+			$this->notifications_set( __( 'License / email is empty or invalid.', 'tivwp-updater' ) );
+
+			return;
+		}
+
 		if ( $this->licence_key && $this->email && isset( $form_data[ $_sk ] ) ) {
 			if ( 'activate' === $form_data[ $_sk ] ) {
 				$this->try_to_activate();
@@ -887,10 +1141,55 @@ class TIVWP_Updater {
 			$this->notifications_set( $result[ self::KEY_ERROR ] );
 		} elseif ( ! empty( $result['status_check'] ) ) {
 			$this->status = $result['status_check'];
-			if ( ! empty( $result['activations_remaining'] ) ) {
-				$this->notifications_set( $result['activations_remaining'] );
-			}
+			// Always replace the message, so an old error never outlives a successful check.
+			$this->notifications_set( self::activations_message( $result ) );
+		} else {
+			$this->notifications_set( __( 'Unexpected response from the licensing server.', 'tivwp-updater' ) );
 		}
+	}
+
+	/**
+	 * Activations text from a `status` response, old and new server formats.
+	 * - API Manager < 2.0: top-level `activations_remaining` is a sentence.
+	 * - API Manager 3.x: counts in `data`; top-level `remaining` is a number.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param array $result The decoded response.
+	 *
+	 * @return string
+	 */
+	protected static function activations_message( array $result ) {
+		$data = ( isset( $result['data'] ) && is_array( $result['data'] ) ) ? $result['data'] : array();
+
+		if ( ! empty( $data['unlimited_activations'] ) ) {
+			return __( 'Unlimited activations.', 'tivwp-updater' );
+		}
+
+		if ( isset( $data['activations_remaining'], $data['total_activations_purchased'] ) ) {
+			return sprintf(
+				/* translators: 1: activations remaining, 2: activations purchased. */
+				__( '%1$s out of %2$s activations remaining', 'tivwp-updater' ),
+				(int) $data['activations_remaining'],
+				(int) $data['total_activations_purchased']
+			);
+		}
+
+		if ( ! empty( $result['activations_remaining'] ) && ! is_numeric( $result['activations_remaining'] ) ) {
+			return (string) $result['activations_remaining'];
+		}
+
+		if ( isset( $result['remaining'] ) ) {
+			return sprintf(
+				/* translators: %s: activations remaining. */
+				__( 'Activations remaining: %s', 'tivwp-updater' ),
+				(int) $result['remaining']
+			);
+		}
+
+		return self::STATUS_ACTIVE === $result['status_check']
+			? __( 'The license is active.', 'tivwp-updater' )
+			: __( 'The license is not active.', 'tivwp-updater' );
 	}
 
 	/**

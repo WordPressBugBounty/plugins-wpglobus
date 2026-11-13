@@ -879,14 +879,17 @@ class WPGlobus_Options {
 
 		$tab_content = array();
 
+		/**
+		 * WPGlobus Plus is back (3.0.7): its card first, then TIV Globus.
+		 */
+		$_ = $this->recommend_wpg_plus();
+		if ( count( $_ ) ) {
+			$tab_content[] = $_;
+		}
 		$_ = $this->recommend_tiv_globus();
 		if ( count( $_ ) ) {
 			$tab_content[] = $_;
 		}
-		// $_ = $this->recommend_wpg_plus();
-		// if ( count( $_ ) ) {
-		// 	$tab_content[] = $_;
-		// }
 		// $_ = $this->recommend_wpg_wc();
 		// if ( count( $_ ) ) {
 		// 	$tab_content[] = $_;
@@ -913,7 +916,7 @@ class WPGlobus_Options {
 	}
 
 	/**
-	 * Recommend: TIV Globus (successor to WPGlobus).
+	 * Recommend: TIV Globus (all-in-one plugin for WordPress and WooCommerce).
 	 *
 	 * @return array
 	 */
@@ -923,8 +926,14 @@ class WPGlobus_Options {
 			return array();
 		}
 
-		$id  = 'recommend_tiv_globus';
-		$url = $this->url_ga( WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/', $id );
+		// TIV Globus does not work with WPGlobus Plus: no TIV card for Plus users.
+		if ( defined( 'WPGLOBUS_PLUS_VERSION' ) || $this->is_plugin_installed( 'wpglobus-plus' ) ) {
+			return array();
+		}
+
+		$id          = 'recommend_tiv_globus';
+		$url         = $this->url_ga( WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/', $id );
+		$url_compare = $this->url_ga( WPGlobus_Utils::url_wpglobus_site() . 'compare/', $id );
 
 		ob_start();
 
@@ -937,13 +946,17 @@ class WPGlobus_Options {
 			<div class="grid__item">
 				<h3><?php esc_html_e( 'TIV Globus', 'wpglobus' ); ?></h3>
 				<p><strong>
-						<?php esc_html_e( 'TIV Globus is the successor to WPGlobus - one plugin that combines the core translation engine, the Plus features, and full WooCommerce support, on the WooCommerce marketplace.', 'wpglobus' ); ?>
+						<?php esc_html_e( 'TIV Globus is an all-in-one multilingual plugin for WordPress and WooCommerce, on the WooCommerce marketplace.', 'wpglobus' ); ?>
 					</strong></p>
 				<p>
-					<?php esc_html_e( 'All new development happens in TIV Globus. It reads your existing WPGlobus translations, so switching keeps your content intact.', 'wpglobus' ); ?>
+					<?php esc_html_e( 'It runs instead of WPGlobus and does not work with WPGlobus Plus.', 'wpglobus' ); ?>
+					<?php esc_html_e( 'It reads your existing WPGlobus translations.', 'wpglobus' ); ?>
 				</p>
 				<a class="button button-primary" href="<?php echo esc_url( $url ); ?>" target="_blank">
 					<?php esc_html_e( 'Learn about TIV Globus', 'wpglobus' ); ?>
+				</a>
+				<a class="button" href="<?php echo esc_url( $url_compare ); ?>" target="_blank">
+					<?php esc_html_e( 'Compare', 'wpglobus' ); ?>
 				</a>
 			</div>
 		</div>
@@ -984,22 +997,10 @@ class WPGlobus_Options {
 			<div class="grid__item">
 				<h3><?php esc_html_e( 'WPGlobus Plus', 'wpglobus' ); ?></h3>
 				<p><strong>
-						<?php esc_html_e( 'Our premium add-on, WPGlobus Plus, will add several features to your website, such as:', 'wpglobus' ); ?>
+						<?php esc_html_e( 'The professional add-on for WPGlobus: translated URLs, publishing per language, multilingual ACF and Yoast SEO, per-language menus, and more.', 'wpglobus' ); ?>
 					</strong></p>
-				<p>
-					<?php esc_html_e( '- Ability to write a post in one language and immediately publish it, not waiting for the translation to other languages;', 'wpglobus' ); ?>
-				</p>
-				<p>
-					<?php esc_html_e( '- Set different URLs for each translation;', 'wpglobus' ); ?>
-				</p>
-				<p>
-					<?php esc_html_e( '- In Yoast SEO, set the focus keyword and do the Page Analysis separately for each translation;', 'wpglobus' ); ?>
-				</p>
-				<p>
-					<?php esc_html_e( '- and more...', 'wpglobus' ); ?>
-				</p>
-				<a class="button button-primary" href="<?php echo esc_url( $url ); ?>">
-					<?php esc_html_e( 'Click here to download', 'wpglobus' ); ?>
+				<a class="button button-primary" href="<?php echo esc_url( $url ); ?>" target="_blank">
+					<?php esc_html_e( 'Get WPGlobus Plus', 'wpglobus' ); ?>
 				</a>
 			</div>
 		</div>

@@ -15,7 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! is_admin() ) {
+/**
+ * Admin only - plus WP cron, because WP runs automatic updates from cron: the "no auto-updates"
+ * guard must be there too, and the update offer must survive cron's refresh of `update_plugins`.
+ *
+ * @since 1.1.0 Also in cron.
+ */
+if ( ! is_admin() && ! ( function_exists( 'wp_doing_cron' ) ? wp_doing_cron() : defined( 'DOING_CRON' ) && DOING_CRON ) ) {
 	return;
 }
 
@@ -42,7 +48,7 @@ add_action(
 			return;
 		}
 
-		define( 'TIVWP_UPDATER_VERSION', '1.0.10' );
+		define( 'TIVWP_UPDATER_VERSION', '1.1.0' );
 
 		/**
 		 * Load the class and tell others that it's done.
@@ -60,7 +66,7 @@ add_action(
 		do_action( 'tivwp_updater_factory' );
 	},
 	// TODO: Increase the "minus" part with every new release.
-	9999 - 11
+	9999 - 12
 );
 
 

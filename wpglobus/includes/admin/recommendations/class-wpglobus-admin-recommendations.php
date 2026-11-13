@@ -90,8 +90,9 @@ class WPGlobus_Admin_Recommendations {
 
 			$content = array();
 
-			$url     = WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/';
-			$message = esc_html__( 'Translate permalinks with TIV Globus, the successor to WPGlobus Plus!', 'wpglobus' );
+			// One link per message in the sidebar: the comparison page shows both products (@since 3.0.7).
+			$url     = WPGlobus_Utils::url_wpglobus_site() . 'compare/';
+			$message = esc_html__( 'Translate permalinks with WPGlobus Plus or TIV Globus!', 'wpglobus' );
 
 			$message .= ' ';
 
@@ -104,8 +105,8 @@ class WPGlobus_Admin_Recommendations {
 				'linkContent' => $link_content,
 			);
 
-			$url     = WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/';
-			$message = esc_html__( 'With TIV Globus, you can write a post in one language and publish it immediately, without waiting for the other translations.', 'wpglobus' );
+			$url     = WPGlobus_Utils::url_wpglobus_site() . 'compare/';
+			$message = esc_html__( 'With WPGlobus Plus or TIV Globus, you can publish a post in one language without waiting for the other translations.', 'wpglobus' );
 
 			$message .= ' ';
 
@@ -189,10 +190,22 @@ class WPGlobus_Admin_Recommendations {
 		// 	'page' => WPGlobus::OPTIONS_PAGE_SLUG,
 		// 	'tab'  => 'recommendations',
 		// ), admin_url( 'admin.php' ) );
-		$_url = WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/';
+		/**
+		 * WPGlobus Plus and TIV Globus links. Neither is shown when Plus is active:
+		 * TIV Globus does not work with WPGlobus Plus.
+		 *
+		 * @since 3.0.7
+		 */
+		if ( ! is_plugin_active( 'wpglobus-plus/wpglobus-plus.php' ) ) {
+			$_url = WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/';
 
-		$recommend_link = '<a target="_blank" style="font-weight: bold;" href="' . esc_url( $_url ) . '">' . esc_html__( 'Upgrade to TIV Globus', 'wpglobus' ) . '</a>';
-		array_unshift( $links, $recommend_link );
+			$recommend_link = '<a target="_blank" style="font-weight: bold;" href="' . esc_url( $_url ) . '">' . esc_html__( 'TIV Globus', 'wpglobus' ) . '</a>';
+			array_unshift( $links, $recommend_link );
+
+			$_url      = WPGlobus_Utils::url_wpglobus_site() . 'product/wpglobus-plus/';
+			$plus_link = '<a target="_blank" style="font-weight: bold;" href="' . esc_url( $_url ) . '">' . esc_html__( 'Get WPGlobus Plus', 'wpglobus' ) . '</a>';
+			array_unshift( $links, $plus_link );
+		}
 
 		return $links;
 	}
@@ -338,13 +351,15 @@ class WPGlobus_Admin_Recommendations {
 		}
 
 		if ( ! is_plugin_active( 'wpglobus-plus/wpglobus-plus.php' ) ) {
-			$url = WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/';
+			// WPGlobus Plus and TIV Globus, each with its own link (@since 3.0.7).
 			self::e_container_start();
-			esc_html_e( 'Translate permalinks with TIV Globus, the successor to WPGlobus Plus!', 'wpglobus' );
+			esc_html_e( 'Translate permalinks with WPGlobus Plus or TIV Globus!', 'wpglobus' );
 			echo ' ';
-			esc_html_e( 'Learn more:', 'wpglobus' );
-			echo ' ';
-			echo '<a href="' . esc_url( $url ) . '" target="_blank">' . esc_html( $url ) . '</a>';
+			echo '<a href="' . esc_url( WPGlobus_Utils::url_wpglobus_site() . 'product/wpglobus-plus/' ) . '" target="_blank">' . esc_html__( 'WPGlobus Plus', 'wpglobus' ) . '</a>';
+			echo ' | ';
+			echo '<a href="' . esc_url( WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/' ) . '" target="_blank">' . esc_html__( 'TIV Globus', 'wpglobus' ) . '</a>';
+			echo ' | ';
+			echo '<a href="' . esc_url( WPGlobus_Utils::url_wpglobus_site() . 'compare/' ) . '" target="_blank">' . esc_html__( 'Compare', 'wpglobus' ) . '</a>';
 			self::e_container_end();
 
 			self::$run_js = true;

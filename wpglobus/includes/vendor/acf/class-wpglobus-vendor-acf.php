@@ -530,12 +530,15 @@ if ( ! class_exists( 'WPGlobus_Vendor_Acf' ) ) :
 			
 			$l10n = array();
 			/**
-			 * Removed: the "activate the ACF Plus module" tip promoted a WPGlobus Plus
-			 * feature (multilingual WYSIWYG ACF fields) that TIV Globus does not provide.
-			 * With the `wysiwyg-pretender-tip` key absent, the ACF JS (which guards on
-			 * `'undefined' !== typeof ...`) inserts nothing.
+			 * Multilingual WYSIWYG ACF fields are a WPGlobus Plus feature (ACF module).
+			 * Removed in 3.0.3 while Plus was not sold; back in 3.0.7, linking to the Plus product page.
 			 */
-			
+			$l10n['wysiwyg-pretender-tip'] = sprintf( // translators: %1$s and %2$s are the opening and closing A tags.
+				esc_html__( 'To use this field, please activate the %1$sACF Plus%2$s module', 'wpglobus' ),
+				'<a href="' . esc_url( WPGlobus_Utils::url_wpglobus_site() . 'product/wpglobus-plus/' ) . '" target="_blank" style="text-decoration:underline">',
+				'</a>'
+			);
+
 			$data = array(
 				'version' 		    => WPGLOBUS_VERSION,
 				'acf_version'       => defined('ACF_VERSION') ? ACF_VERSION : false,

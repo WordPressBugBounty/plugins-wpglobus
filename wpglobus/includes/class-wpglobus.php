@@ -1791,7 +1791,7 @@ class WPGlobus {
 					 */
 					$page_action                       = 'taxonomy-edit';
 					$data['multilingualSlug']['title'] =
-							'<div class=""><a href="' . WPGlobus_Utils::url_wpglobus_site() . 'tiv-globus/" target="_blank">' . esc_html__( 'Translate slugs with TIV Globus', 'wpglobus' ) . '</a></div>';
+							'<div class=""><a href="' . esc_url( WPGlobus_Utils::url_wpglobus_site() . 'compare/' ) . '" target="_blank">' . esc_html__( 'Translate slugs with WPGlobus Plus or TIV Globus', 'wpglobus' ) . '</a></div>';
 				} else {
 					/**
 					 * For example url: edit-tags.php?taxonomy=category

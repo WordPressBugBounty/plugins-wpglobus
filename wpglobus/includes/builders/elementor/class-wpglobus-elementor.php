@@ -427,7 +427,7 @@ if ( ! class_exists( 'WPGlobus_Elementor' ) ) :
 				$this->post_content = $post->post_content;
 			}
 
-			$_post               = clone( $post );
+			$_post               = clone $post;
 			$_post->post_content = WPGlobus_Core::text_filter( $this->post_content, WPGlobus::Config()->builder->get_language(), WPGlobus::RETURN_EMPTY );
 
 			/**

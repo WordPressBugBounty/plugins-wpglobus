@@ -648,16 +648,19 @@ msgstr "Для перевода ссылок необходимо активир
 msgid "To use module Publish, please activate it."
 msgstr "Чтобы использовать модуль Publish, его необходимо активировать."
 
-msgid "Translate permalinks with TIV Globus, the successor to WPGlobus Plus!"
-msgstr ""
+msgid "Translate permalinks with WPGlobus Plus or TIV Globus!"
+msgstr "Переводите постоянные ссылки с WPGlobus Plus или TIV Globus!"
 
 msgid ""
-"With TIV Globus, you can write a post in one language and publish it "
-"immediately, without waiting for the other translations."
-msgstr ""
+"With WPGlobus Plus or TIV Globus, you can publish a post in one language "
+"without waiting for the other translations."
+msgstr "С WPGlobus Plus или TIV Globus можно опубликовать запись на одном языке, не дожидаясь остальных переводов."
 
-msgid "Upgrade to TIV Globus"
-msgstr ""
+msgid "TIV Globus"
+msgstr "TIV Globus"
+
+msgid "Get WPGlobus Plus"
+msgstr "Получить WPGlobus Plus"
 
 msgid "WPGlobus Recommends:"
 msgstr "WPGlobus рекомендует:"
@@ -682,8 +685,11 @@ msgstr "Принимайте оплату в нескольких валютах
 msgid "Check it out:"
 msgstr "Информация - здесь:"
 
-msgid "Learn more:"
-msgstr ""
+msgid "WPGlobus Plus"
+msgstr "WPGlobus Плюс"
+
+msgid "Compare"
+msgstr "Сравнить"
 
 #. translators: %1$s - this plugin name. %2$s - the required PHP version.
 msgid "For %1$s to work correctly, PHP version %2$s or later is required."
@@ -799,8 +805,8 @@ msgstr "Способ выбора языка"
 msgid "You cannot disable the main language."
 msgstr "Нельзя отключить основной язык."
 
-msgid "Translate slugs with TIV Globus"
-msgstr ""
+msgid "Translate slugs with WPGlobus Plus or TIV Globus"
+msgstr "Переводите ярлыки с WPGlobus Plus или TIV Globus"
 
 msgid "*) Available after the menu is saved."
 msgstr "*) Доступно после сохранения меню."
@@ -825,9 +831,6 @@ msgstr ""
 
 msgid "Language Selector Menu Style"
 msgstr "Стиль меню выбора языка"
-
-msgid "WPGlobus Plus"
-msgstr "WPGlobus Плюс"
 
 msgid "Drop-down languages menu or Flat (in one line)"
 msgstr "Показать список языков в виде выпадающего меню или в одну строку"
@@ -868,7 +871,7 @@ msgstr "Важные уведомления"
 
 #. translators: placeholders for "strong" tags.
 msgid "%1$sWPGlobus%2$s operates in two modes"
-msgstr ""
+msgstr "%1$sWPGlobus%2$s работает в двух режимах"
 
 #. translators: placeholders for "strong" tags; compatibility tab link.
 msgid ""
@@ -924,50 +927,24 @@ msgstr "Языки для виджетов"
 msgid "We Recommend..."
 msgstr "Рекомендуем..."
 
-msgid "TIV Globus"
-msgstr ""
-
 msgid ""
-"TIV Globus is the successor to WPGlobus - one plugin that combines the core "
-"translation engine, the Plus features, and full WooCommerce support, on the "
-"WooCommerce marketplace."
-msgstr ""
+"TIV Globus is an all-in-one multilingual plugin for WordPress and "
+"WooCommerce, on the WooCommerce marketplace."
+msgstr "TIV Globus - универсальный многоязычный плагин для WordPress и WooCommerce, на маркетплейсе WooCommerce."
 
-msgid ""
-"All new development happens in TIV Globus. It reads your existing WPGlobus "
-"translations, so switching keeps your content intact."
-msgstr ""
+msgid "It runs instead of WPGlobus and does not work with WPGlobus Plus."
+msgstr "Он работает вместо WPGlobus и не совместим с WPGlobus Plus."
+
+msgid "It reads your existing WPGlobus translations."
+msgstr "Он использует ваши существующие переводы WPGlobus."
 
 msgid "Learn about TIV Globus"
-msgstr ""
+msgstr "Подробнее о TIV Globus"
 
 msgid ""
-"Our premium add-on, WPGlobus Plus, will add several features to your "
-"website, such as:"
-msgstr "Расширение WPGlobus-Плюс позволит:"
-
-msgid ""
-"- Ability to write a post in one language and immediately publish it, not "
-"waiting for the translation to other languages;"
-msgstr ""
-"-Возможность написать сообщение на одном языке и немедленно опубликовать "
-"его, не дожидаясь их перевода на другие языки;"
-
-msgid "- Set different URLs for each translation;"
-msgstr "- Перевести УРЛы (постоянные ссылки) на различные языки;"
-
-msgid ""
-"- In Yoast SEO, set the focus keyword and do the Page Analysis separately "
-"for each translation;"
-msgstr ""
-"- В плагине Yoast SEO проверять ключевые слова и выполнять анализ текста для "
-"каждого языка;"
-
-msgid "- and more..."
-msgstr "- и много дополнительных возможностей..."
-
-msgid "Click here to download"
-msgstr "Нажмите здесь чтобы установить"
+"The professional add-on for WPGlobus: translated URLs, publishing per "
+"language, multilingual ACF and Yoast SEO, per-language menus, and more."
+msgstr "Профессиональное дополнение к WPGlobus: перевод адресов, публикация по языкам, многоязычные ACF и Yoast SEO, отдельные меню для каждого языка и многое другое."
 
 msgid ""
 "Thanks for installing WPGlobus! Now you have a multilingual website and can "
@@ -985,6 +962,9 @@ msgid ""
 msgstr ""
 "С помощью расширения WPGlobus для WooCommerce вы сможете перевести названия "
 "и описания товаров, категорий, свойств и меток."
+
+msgid "Click here to download"
+msgstr "Нажмите здесь чтобы установить"
 
 msgid "Multi-currency"
 msgstr "Мультивалютность"
@@ -1404,6 +1384,10 @@ msgstr "Использовать как многоязычное с %1$sWPGlobus
 msgid "Multilingual"
 msgstr "Многоязычное"
 
+#. translators: %1$s and %2$s are the opening and closing A tags.
+msgid "To use this field, please activate the %1$sACF Plus%2$s module"
+msgstr "Для использования поля нужно активировать модуль %1$sACF Plus%2$s"
+
 msgid ""
 "Bulk editing of the multilingual titles and descriptions is not supported by "
 "the current version."
@@ -1419,18 +1403,43 @@ msgid "WPGlobus warning: "
 msgstr "Предупреждение WPGlobus: "
 
 msgid "https://wordpress.org/plugins/wpglobus/"
-msgstr ""
+msgstr "https://wordpress.org/plugins/wpglobus/"
 
 msgid ""
 "A WordPress Globalization / Multilingual Plugin. Posts, pages, menus, "
 "widgets and even custom fields - in multiple languages!"
-msgstr ""
+msgstr "Плагин глобализации / мультиязычности для WordPress. Записи, страницы, меню, виджеты и даже произвольные поля - на нескольких языках!"
 
 msgid "TIV.NET INC"
-msgstr ""
+msgstr "TIV.NET INC"
 
 msgid "https://woocommerce.com/vendor/tiv-net-inc/"
-msgstr ""
+msgstr "https://woocommerce.com/vendor/tiv-net-inc/"
+
+#~ msgid ""
+#~ "Our premium add-on, WPGlobus Plus, will add several features to your "
+#~ "website, such as:"
+#~ msgstr "Расширение WPGlobus-Плюс позволит:"
+
+#~ msgid ""
+#~ "- Ability to write a post in one language and immediately publish it, not "
+#~ "waiting for the translation to other languages;"
+#~ msgstr ""
+#~ "-Возможность написать сообщение на одном языке и немедленно опубликовать "
+#~ "его, не дожидаясь их перевода на другие языки;"
+
+#~ msgid "- Set different URLs for each translation;"
+#~ msgstr "- Перевести УРЛы (постоянные ссылки) на различные языки;"
+
+#~ msgid ""
+#~ "- In Yoast SEO, set the focus keyword and do the Page Analysis separately "
+#~ "for each translation;"
+#~ msgstr ""
+#~ "- В плагине Yoast SEO проверять ключевые слова и выполнять анализ текста "
+#~ "для каждого языка;"
+
+#~ msgid "- and more..."
+#~ msgstr "- и много дополнительных возможностей..."
 
 #~ msgid "Translate permalinks with our premium add-on, WPGlobus Plus!"
 #~ msgstr "Перевод ссылок возможен с помощью WPGlobus-Плюс!"
@@ -1454,6 +1463,3 @@ msgstr ""
 
 #~ msgid "please use the %1$sWPGlobus language widgets%2$s add-on"
 #~ msgstr "вы можете использовать расширение %1$sWPGlobus для виджетов%2$s"
-
-#~ msgid "To use this field, please activate the %1$sACF Plus%2$s module"
-#~ msgstr "Для использования поля нужно активировать модуль %1$sACF Plus%2$s"

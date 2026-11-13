@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpglobus/wpglobus',
-        'pretty_version' => '3.0.5',
-        'version' => '3.0.5.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => 'f605a1874686dc23c3cd8a42d9379562250ed5b7',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'tivwp/updater' => array(
-            'pretty_version' => '1.0.10',
-            'version' => '1.0.10.0',
-            'reference' => 'c380367c0e30359c16dde53d023208e349257be2',
+            'pretty_version' => '1.1.0',
+            'version' => '1.1.0.0',
+            'reference' => 'b56922fa1789ca42b626aeae496d39ec6226db96',
             'type' => 'library',
             'install_path' => __DIR__ . '/../tivwp/updater',
             'aliases' => array(),
@@ -29,9 +29,9 @@
             'dev_requirement' => false,
         ),
         'wpglobus/wpglobus' => array(
-            'pretty_version' => '3.0.5',
-            'version' => '3.0.5.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'f605a1874686dc23c3cd8a42d9379562250ed5b7',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
