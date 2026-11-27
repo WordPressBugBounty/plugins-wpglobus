@@ -494,6 +494,7 @@ if ( ! class_exists( 'WPGlobus_Clean' ) ) :
 					'WPGlobusClean',
 					array(
 							'version' => WPGLOBUS_VERSION,
+							'nonce'   => wp_create_nonce( WPGlobus::AJAX_NONCE_ACTION ),
 							'icons'   => array(
 									'success' => WPGlobus::$PLUGIN_DIR_URL . 'includes/css/images/success.png',
 									'error'   => WPGlobus::$PLUGIN_DIR_URL . 'includes/css/images/error.png',

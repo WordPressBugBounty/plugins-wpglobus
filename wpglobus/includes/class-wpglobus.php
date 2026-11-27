@@ -86,6 +86,14 @@ class WPGlobus {
 	const PAGE_WPGLOBUS_ADMIN_CENTRAL = 'wpglobus-admin-central';
 
 	/**
+	 * Nonce action for the `WPGlobus_process_ajax` requests.
+	 *
+	 * @since 3.0.8
+	 * @var string
+	 */
+	const AJAX_NONCE_ACTION = 'WPGlobus_process_ajax';
+
+	/**
 	 * WordPress User edit page name.
 	 *
 	 * @since 2.5.3
@@ -959,10 +967,19 @@ class WPGlobus {
 
 	/**
 	 * Handle ajax process
+	 *
+	 * @since 3.0.8 Nonce required; every action checks the user capability it needs.
 	 */
 	public function on_process_ajax() {
 
+		check_ajax_referer( self::AJAX_NONCE_ACTION );
+
 		$ajax_return = array();
+
+		$no_access_rights = array(
+			'status'  => 'error',
+			'message' => 'No access rights',
+		);
 
 		$order = WPGlobus_WP::get_http_post_parameter( 'order' );
 
@@ -1019,7 +1036,12 @@ class WPGlobus {
 			case 'save_post_meta_settings':
 				/**
 				 * This is the WPGlobus icon, wrench and checkbox on custom post meta fields.
+				 * The settings are site-wide.
 				 */
+				if ( ! current_user_can( 'manage_options' ) ) {
+					$ajax_return = $no_access_rights;
+					break;
+				}
 
 				$settings = (array) get_option( self::Config()->option_post_meta_settings );
 
@@ -1040,6 +1062,13 @@ class WPGlobus {
 
 				break;
 			case 'wpglobus_select_lang':
+				/**
+				 * Site language (WPLANG), from the admin bar menu.
+				 */
+				if ( ! current_user_can( 'manage_options' ) ) {
+					$ajax_return = $no_access_rights;
+					break;
+				}
 				if ( 'en_US' === $locale ) {
 					update_option( 'WPLANG', '' );
 				} else {
@@ -1070,6 +1099,21 @@ class WPGlobus {
 				 * @var  string[] $data Post or Term Name is stored in the $data['source'].
 				 */
 				foreach ( (array) $titles as $post_or_term_id => $data ) {
+					$post_or_term_id = absint( $post_or_term_id );
+					if ( ! $post_or_term_id ) {
+						continue;
+					}
+					if ( 'post' === $type ) {
+						$allowed = current_user_can( 'edit_post', $post_or_term_id );
+					} elseif ( 'taxonomy' === $type ) {
+						$allowed = current_user_can( 'edit_term', $post_or_term_id );
+					} else {
+						$allowed = false;
+					}
+					if ( ! $allowed ) {
+						continue;
+					}
+
 					$title = '';
 					if ( ! empty( $data['source'] ) && is_string( $data['source'] ) ) {
 						$title = $data['source'];
@@ -1132,8 +1176,12 @@ class WPGlobus {
 				 *
 				 * @since 1.9.16
 				 */
+				if ( ! current_user_can( 'edit_theme_options' ) ) {
+					$ajax_return = $no_access_rights;
+					break;
+				}
 				$ids = array();
-				if ( ! empty( $order['menuItems'] ) ) {
+				if ( ! empty( $order['menuItems'] ) && is_array( $order['menuItems'] ) ) {
 					foreach ( $order['menuItems'] as $item_id ) {
 						$_id = str_replace( 'edit-menu-item-description-', '', $item_id );
 						$_id = (int) $_id;
@@ -1936,14 +1984,6 @@ class WPGlobus {
 			}
 
 			/**
-			 * WordPress 5.6+ needs a new version of our admin JS.
-			 *
-			 * @since 2.6.0
-			 * @since 3.0.0 Older versions not supported.
-			 */
-			$version = '-56';
-
-			/**
 			 * Builder.
 			 *
 			 * @since 1.9.17
@@ -1952,7 +1992,7 @@ class WPGlobus {
 
 				wp_register_script(
 						'wpglobus-admin',
-						self::$PLUGIN_DIR_URL . "includes/builders/assets/wpglobus-admin-builder$version" . self::$SCRIPT_SUFFIX . '.js',
+						self::$PLUGIN_DIR_URL . 'includes/builders/assets/wpglobus-admin-builder' . self::$SCRIPT_SUFFIX . '.js',
 						array( 'jquery', 'underscore', 'jquery-ui-dialog', 'jquery-ui-tabs', 'jquery-ui-tooltip' ),
 						WPGLOBUS_VERSION,
 						true
@@ -1985,7 +2025,7 @@ class WPGlobus {
 
 				wp_register_script(
 						'wpglobus-admin',
-						self::$PLUGIN_DIR_URL . "includes/js/wpglobus-admin$version" . self::$SCRIPT_SUFFIX . '.js',
+						self::$PLUGIN_DIR_URL . 'includes/js/wpglobus-admin' . self::$SCRIPT_SUFFIX . '.js',
 						array( 'jquery', 'underscore', 'jquery-ui-dialog', 'jquery-ui-tabs', 'jquery-ui-tooltip' ),
 						WPGLOBUS_VERSION,
 						true
@@ -2046,6 +2086,8 @@ class WPGlobus {
 							'ajaxurl'      => admin_url( 'admin-ajax.php' ),
 							'parentClass'  => __CLASS__,
 							'process_ajax' => __CLASS__ . '_process_ajax',
+						# @since 3.0.8
+							'nonce'        => wp_create_nonce( self::AJAX_NONCE_ACTION ),
 							'flag_url'     => $config->flags_url,
 							'tabs'         => $tabs_suffix,
 							'currentTab'   => $current_tab,

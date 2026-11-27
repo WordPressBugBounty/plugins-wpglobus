@@ -45,6 +45,15 @@ if ( ! class_exists( 'WPGlobus_Admin_Bar_Menu' ) ) :
 				return;
 			}
 
+			/**
+			 * The menu sets the site language (WPLANG): administrators only.
+			 *
+			 * @since 3.0.8
+			 */
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
 			self::$available_languages = get_available_languages();
 
 			/**
@@ -85,6 +94,7 @@ if ( ! class_exists( 'WPGlobus_Admin_Bar_Menu' ) ) :
 						window.wpglobus_select_lang = function (locale) {
 							$.post(ajaxurl, {
 								action: 'WPGlobus_process_ajax',
+								_ajax_nonce: '<?php echo esc_js( wp_create_nonce( WPGlobus::AJAX_NONCE_ACTION ) ); ?>',
 								order: {action: 'wpglobus_select_lang', locale: locale}
 							}, function (d) {
 							})

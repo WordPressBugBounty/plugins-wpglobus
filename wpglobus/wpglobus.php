@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: WPGlobus
- * Version: 3.0.7
+ * Version: 3.0.8
  * Plugin URI: https://wordpress.org/plugins/wpglobus/
  * Description: A WordPress Globalization / Multilingual Plugin. Posts, pages, menus, widgets and even custom fields - in multiple languages!
  * Author: TIV.NET INC
@@ -72,7 +72,7 @@ if ( 0 && defined( 'TIV_GLOBUS_VERSION' ) ) {
 	return;
 }
 
-define( 'WPGLOBUS_VERSION', '3.0.7' );
+define( 'WPGLOBUS_VERSION', '3.0.8' );
 define( 'WPGLOBUS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'WPGLOBUS_AJAX', 'wpglobus-ajax' );
 

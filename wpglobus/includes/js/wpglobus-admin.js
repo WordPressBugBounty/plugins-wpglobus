@@ -538,7 +538,7 @@ var WPGlobusDialogApp;
 			});
 		},
 		ajax: function(order) {
-			return $.ajax({type:'POST', url:WPGlobusAdmin.ajaxurl, data:{action:WPGlobusAdmin.process_ajax, order:order}, dataType:'json', async:false});
+			return $.ajax({type:'POST', url:WPGlobusAdmin.ajaxurl, data:{action:WPGlobusAdmin.process_ajax, _ajax_nonce:WPGlobusAdmin.nonce, order:order}, dataType:'json', async:false});
 		},
 		onClick: function(ev) {
 			if ( typeof(api.element.data('dialog-title')) == 'undefined' || '' == api.element.data('dialog-title') ) {
@@ -820,7 +820,7 @@ jQuery(document).ready(function () {
                 order['type'] 		 = type;
                 order['taxonomy'] 	 = typeof WPGlobusAdmin.data.taxonomy === 'undefined' ? false : WPGlobusAdmin.data.taxonomy;
                 order['title'] 		 = title;
-                $.ajax({type:'POST', url:WPGlobusAdmin.ajaxurl, data:{action:WPGlobusAdmin.process_ajax, order:order}, dataType:'json'})
+                $.ajax({type:'POST', url:WPGlobusAdmin.ajaxurl, data:{action:WPGlobusAdmin.process_ajax, _ajax_nonce:WPGlobusAdmin.nonce, order:order}, dataType:'json'})
                     .done(function (result) {
                         WPGlobusAdmin.qedit_titles = result.qedit_titles;
 						$.each(result.bulkedit_post_titles, function(id, obj){
@@ -1255,7 +1255,7 @@ jQuery(document).ready(function () {
 					var order = {};
 					order['action'] 	= 'getNavMenuItemsDescription';
 					order['menuItems'] 	= menuItems;
-					$.ajax({type:'POST', url:WPGlobusAdmin.ajaxurl, data:{action:WPGlobusAdmin.process_ajax, order:order}, dataType:'json'})
+					$.ajax({type:'POST', url:WPGlobusAdmin.ajaxurl, data:{action:WPGlobusAdmin.process_ajax, _ajax_nonce:WPGlobusAdmin.nonce, order:order}, dataType:'json'})
 					.done(function (results) {
 						if ( 'object' != typeof results ) {
 							return;

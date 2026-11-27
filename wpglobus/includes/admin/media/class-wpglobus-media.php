@@ -242,17 +242,9 @@ if ( ! class_exists( 'WPGlobus_Media' ) ) :
 				return;
 			}
 
-			/**
-			 * WordPress 4.7+ needs a new version of our admin JS.
-			 *
-			 * @since 1.7.0
-			 * @since 3.0.0 Older versions not supported.
-			 */
-			$version = '-56';
-
 			wp_register_script(
 				'wpglobus-admin',
-				WPGlobus::$PLUGIN_DIR_URL . "includes/js/wpglobus-admin$version" . WPGlobus::SCRIPT_SUFFIX() . '.js',
+				WPGlobus::$PLUGIN_DIR_URL . 'includes/js/wpglobus-admin' . WPGlobus::SCRIPT_SUFFIX() . '.js',
 				array( 'jquery', 'jquery-ui-dialog', 'jquery-ui-tabs' ),
 				WPGLOBUS_VERSION,
 				true

@@ -69,7 +69,7 @@ jQuery(document).ready(function($) {
 						},
 						type: 'POST',
 						url: WPGlobusAdmin.ajaxurl,
-						data: { action:WPGlobusAdmin.process_ajax, order:order },
+						data: { action:WPGlobusAdmin.process_ajax, _ajax_nonce:WPGlobusClean.nonce, order:order },
 						dataType: 'json' 
 					});					
 				}, function(){

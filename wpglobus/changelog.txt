@@ -1,5 +1,11 @@
 *** WPGlobus - Multilingual WordPress ***
 
+2026-11-26 - version 3.0.8
+* Security: Any logged-in user (including subscribers) could change the site language and the WPGlobus settings of custom fields. These requests now require administrator rights and a security token. CVE-2026-137355, reported by Wordfence.
+* Security: Multilingual titles in Quick Edit and menu item descriptions are now loaded only for users who can edit those items.
+* Changed: The language menu in the admin bar is now shown to administrators only.
+* Tested up to: 7.1.5
+
 2026-11-13 - version 3.0.7
 * Security: WPGlobus Plus administrative requests now require the right user permissions, also for sites that have not yet updated WPGlobus Plus.
 * Improved: License and update messages for WPGlobus Plus (renewal reminders, clearer errors).

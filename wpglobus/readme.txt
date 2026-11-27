@@ -4,7 +4,7 @@ Tags: WPGlobus, localization, multilanguage, multilingual, translate
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.7
+Stable tag: 3.0.8
 License: GPL-3.0-or-later
 License URI: https://spdx.org/licenses/GPL-3.0-or-later.html
 
@@ -18,7 +18,7 @@ Make your WordPress site multilingual - each language with its own URL, and an e
 
 * **WPGlobus** - this plugin. The essential multilingual tools, free from WordPress.org.
 * **WPGlobus Plus** - the professional add-on for WPGlobus: translated URLs, publishing per language, multilingual ACF, Yoast SEO in every language, and more. Sold on [wpglobus.com](https://wpglobus.com/product/wpglobus-plus/).
-* **TIV Globus** - a separate all-in-one multilingual plugin for WordPress and WooCommerce, the successor to WPGlobus for WooCommerce. It runs instead of WPGlobus. Sold on the WooCommerce.com marketplace.
+* **TIV Globus** - a separate all-in-one multilingual plugin for WordPress and WooCommerce, the successor to WPGlobus for WooCommerce. It runs instead of WPGlobus. Sold on [wpglobus.com](https://wpglobus.com/product/tiv-globus/).
 
 = WPGlobus allows you to: =
 
@@ -56,7 +56,7 @@ Today TIV Globus adds:
 
 https://www.youtube.com/watch?v=s37KofMsKBw
 
-[Get TIV Globus](https://wpglobus.com/tiv-globus/) - it reads the WPGlobus format, so your translations are kept.
+[Get TIV Globus](https://wpglobus.com/product/tiv-globus/) - it reads the WPGlobus format, so your translations are kept.
 
 [Compare WPGlobus, WPGlobus Plus and TIV Globus](https://wpglobus.com/compare/)
 
@@ -137,9 +137,15 @@ Yes. TIV Globus reads the same storage format as WPGlobus, so your existing tran
 
 = Does TIV Globus require WooCommerce? =
 
-No. TIV Globus is sold on the WooCommerce.com marketplace, but it works on any site - with or without WooCommerce.
+No. TIV Globus works on any site - with or without WooCommerce. Get it on [wpglobus.com](https://wpglobus.com/product/tiv-globus/).
 
 == Changelog ==
+
+= 3.0.8 =
+* Security: Any logged-in user (including subscribers) could change the site language and the WPGlobus settings of custom fields. These requests now require administrator rights and a security token. CVE-2026-137355, reported by Wordfence.
+* Security: Multilingual titles in Quick Edit and menu item descriptions are now loaded only for users who can edit those items.
+* Changed: The language menu in the admin bar is now shown to administrators only.
+* Tested up to: 7.1.5
 
 = 3.0.7 =
 * Security: WPGlobus Plus administrative requests now require the right user permissions, also for sites that have not yet updated WPGlobus Plus.

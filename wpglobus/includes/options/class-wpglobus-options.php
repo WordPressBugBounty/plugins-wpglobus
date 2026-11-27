@@ -946,7 +946,7 @@ class WPGlobus_Options {
 			<div class="grid__item">
 				<h3><?php esc_html_e( 'TIV Globus', 'wpglobus' ); ?></h3>
 				<p><strong>
-						<?php esc_html_e( 'TIV Globus is an all-in-one multilingual plugin for WordPress and WooCommerce, on the WooCommerce marketplace.', 'wpglobus' ); ?>
+						<?php esc_html_e( 'TIV Globus is an all-in-one multilingual plugin for WordPress and WooCommerce, sold on wpglobus.com.', 'wpglobus' ); ?>
 					</strong></p>
 				<p>
 					<?php esc_html_e( 'It runs instead of WPGlobus and does not work with WPGlobus Plus.', 'wpglobus' ); ?>

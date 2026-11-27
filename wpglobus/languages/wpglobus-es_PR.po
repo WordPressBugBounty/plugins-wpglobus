@@ -855,7 +855,7 @@ msgstr ""
 
 msgid ""
 "TIV Globus is an all-in-one multilingual plugin for WordPress and "
-"WooCommerce, on the WooCommerce marketplace."
+"WooCommerce, sold on wpglobus.com."
 msgstr ""
 
 msgid "It runs instead of WPGlobus and does not work with WPGlobus Plus."
