@@ -2481,6 +2481,9 @@ class WPGlobus_Options {
 			wp_send_json_error( $response );
 		}
 
+		// @since 3.0.9 Nonce (CSRF).
+		check_ajax_referer( WPGlobus::AJAX_NONCE_ACTION );
+
 		$option_name = WPGlobus::Config()->option; // don't use $config here.
 		$data        = WPGlobus_WP::get_http_post_parameter( 'data' );
 
@@ -2491,9 +2494,21 @@ class WPGlobus_Options {
 		);
 
 		if ( 'saveOption' === $data['_action'] ) {
-			$opts = get_option( $option_name );
-			foreach ( $data['options'] as $option => $value ) {
-				$opts[ $option ] = sanitize_text_field( $value );
+			/**
+			 * Only the options this handler is for, with their allowed values.
+			 *
+			 * @since 3.0.9
+			 */
+			$allowed = array(
+				'block_editor_switcher_plugin_button_type' => array( 'flagOnly', 'flagLanguage', 'flagCode', 'languageOnly', 'languageCode' ),
+			);
+			$opts    = get_option( $option_name );
+			foreach ( (array) $data['options'] as $option => $value ) {
+				$value = sanitize_text_field( $value );
+				if ( ! isset( $allowed[ $option ] ) || ! in_array( $value, $allowed[ $option ], true ) ) {
+					wp_send_json_error( $response );
+				}
+				$opts[ $option ] = $value;
 			}
 			if ( update_option( $option_name, $opts ) ) {
 				$response['message'] = 'Options was updated.';

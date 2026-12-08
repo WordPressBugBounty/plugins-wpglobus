@@ -1,5 +1,10 @@
 *** WPGlobus - Multilingual WordPress ***
 
+2026-12-08 - version 3.0.9
+* Security: A visitor who is not logged in could store text in a post's editing language, which could then run as a script for an editor who opens that post in the block editor (with the WPGlobus Switcher set to show the language code). The editing language is now stored only for users who can edit that post, and only if it is one of the site's languages. CVE-2026-147722, reported by Wordfence.
+* Security: Saving the block editor switcher option and the WPGlobus settings in the Customizer now requires a security token, and only the expected settings are saved.
+* Tested up to: 7.2
+
 2026-11-26 - version 3.0.8
 * Security: Any logged-in user (including subscribers) could change the site language and the WPGlobus settings of custom fields. These requests now require administrator rights and a security token. CVE-2026-137355, reported by Wordfence.
 * Security: Multilingual titles in Quick Edit and menu item descriptions are now loaded only for users who can edit those items.

@@ -198,7 +198,7 @@ jQuery(document).ready(function ($) {
 				beforeSend:function(){},
 				type: 'POST',
 				url: WPGlobusCustomizeOptions.ajaxurl,
-				data: {action:WPGlobusCustomizeOptions.process_ajax, order:order},
+				data: {action:WPGlobusCustomizeOptions.process_ajax, order:order, _ajax_nonce:WPGlobusCustomizeOptions.nonce},
 				dataType: 'json' 
 			})
 			.done(function(response){})
@@ -288,7 +288,7 @@ jQuery(document).ready(function ($) {
 				beforeSend:function(){},
 				type: 'POST',
 				url: WPGlobusCustomizeOptions.ajaxurl,
-				data: {action:WPGlobusCustomizeOptions.process_ajax, order:order},
+				data: {action:WPGlobusCustomizeOptions.process_ajax, order:order, _ajax_nonce:WPGlobusCustomizeOptions.nonce},
 				dataType: 'json' 
 			})
 			.done(function(response){})

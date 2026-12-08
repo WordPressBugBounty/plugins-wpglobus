@@ -232,11 +232,14 @@ if ( ! class_exists( 'WPGlobus_Builder' ) ) :
 
 			if ( $language ) {
 				// Language was set in WPGlobus_Config_Builder class.
-				$this->language = $language;
+				// @since 3.0.9 Only an enabled language: the value may come from the request or from post meta.
+				$this->language = in_array( $language, WPGlobus::Config()->enabled_languages, true )
+					? $language
+					: WPGlobus::Config()->default_language;
 			}
 
 			$post_id = 0;
-			0 && wp_verify_nonce( '' ); // TODO
+			0 && wp_verify_nonce( '' ); // Language tab links are plain GET links; access is checked below.
 			if ( ! empty( $_REQUEST['post'] ) ) {
 				$post_id = (int) $_REQUEST['post'];
 			} elseif ( ! empty( $_REQUEST['id'] ) ) {
@@ -245,7 +248,12 @@ if ( ! class_exists( 'WPGlobus_Builder' ) ) :
 				$post_id = (int) $_REQUEST['post_ID'];
 			}
 
-			if ( $post_id && ! is_null( $this->language ) ) {
+			/**
+			 * Store the post's editing language only for a user who can edit that post.
+			 *
+			 * @since 3.0.9 This runs before WordPress checks the login: an anonymous request must not write.
+			 */
+			if ( $post_id && ! is_null( $this->language ) && current_user_can( 'edit_post', $post_id ) ) {
 				update_post_meta( $post_id, WPGlobus::Config()->builder->get_language_meta_key(), $this->language );
 			}
 		}

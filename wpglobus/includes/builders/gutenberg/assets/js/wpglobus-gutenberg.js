@@ -277,13 +277,18 @@ jQuery(document).ready(function($){
 			var registerPlugin = wp.plugins.registerPlugin;
 
 			var pluginStarButton = $('.components-panel__header.edit-post-sidebar-header button.components-icon-button').eq(0);
-			
+
+			// @since 3.0.9 The language code goes into innerHTML below: insert it as text, never as markup.
+			const languageCodeEl = document.createElement( 'span' );
+			languageCodeEl.textContent = String( WPGlobusGutenberg.language );
+			const languageCodeText = languageCodeEl.innerHTML;
+
 			var switcherButtonHTML = {
 				flagOnly: '<img height="20" width="20" style="width:20px;" src="'+WPGlobusGutenberg.flags_url[WPGlobusGutenberg.language]+'" />',
 				flagLanguage: '<img height="20" width="20" style="width:20px;" src="'+WPGlobusGutenberg.flags_url[WPGlobusGutenberg.language]+'" />&nbsp;' + WPGlobusAdmin.data.en_language_name[WPGlobusGutenberg.language],
-				flagCode: '<img height="20" width="20" style="width:20px;" src="'+WPGlobusGutenberg.flags_url[WPGlobusGutenberg.language]+'" />&nbsp;' + WPGlobusGutenberg.language,
+				flagCode: '<img height="20" width="20" style="width:20px;" src="'+WPGlobusGutenberg.flags_url[WPGlobusGutenberg.language]+'" />&nbsp;' + languageCodeText,
 				languageOnly: '&nbsp;' + WPGlobusAdmin.data.en_language_name[WPGlobusGutenberg.language],
-				languageCode: '&nbsp;' + WPGlobusGutenberg.language,
+				languageCode: '&nbsp;' + languageCodeText,
 			};
 			
 			var switcherPluginButtonType = '';
@@ -395,7 +400,7 @@ jQuery(document).ready(function($){
 				data['counter']  = api.counter++;
 				data['options']  = {};
 				data['options'][option] = value;
-				return wp.ajax.post(WPGlobusGutenberg.wpglobusAjax, {data:data});
+				return wp.ajax.post(WPGlobusGutenberg.wpglobusAjax, {data:data, _ajax_nonce:WPGlobusGutenberg.nonce});
 			}
 			
 			function getSwitcherButton(type) {

@@ -2,9 +2,9 @@
 Contributors: tivnetinc, tivnet
 Tags: WPGlobus, localization, multilanguage, multilingual, translate
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.8
+Stable tag: 3.0.9
 License: GPL-3.0-or-later
 License URI: https://spdx.org/licenses/GPL-3.0-or-later.html
 
@@ -14,11 +14,15 @@ Make your WordPress site multilingual - each language with its own URL, and an e
 
 **WPGlobus** turns your WordPress site into a multilingual one. You choose the languages you want, and WPGlobus adds the fields where you enter your own translations - post and page titles, content, excerpts, categories, tags, and more.
 
-= WPGlobus, WPGlobus Plus and TIV Globus =
+= WPGlobus and TIV Globus =
 
 * **WPGlobus** - this plugin. The essential multilingual tools, free from WordPress.org.
-* **WPGlobus Plus** - the professional add-on for WPGlobus: translated URLs, publishing per language, multilingual ACF, Yoast SEO in every language, and more. Sold on [wpglobus.com](https://wpglobus.com/product/wpglobus-plus/).
 * **TIV Globus** - a separate all-in-one multilingual plugin for WordPress and WooCommerce, the successor to WPGlobus for WooCommerce. It runs instead of WPGlobus. Sold on [wpglobus.com](https://wpglobus.com/product/tiv-globus/).
+
+= Classic extensions to WPGlobus =
+
+* **WPGlobus Plus** - the professional add-on for WPGlobus: translated URLs, publishing per language, multilingual ACF, Yoast SEO in every language, and more. Sold on [wpglobus.com](https://wpglobus.com/product/wpglobus-plus/).
+* **WPGlobus Header Images** - a different header image for each language, in classic themes with a Header Image setting in the Customizer (such as Storefront or Twenty Seventeen). Sold on [wpglobus.com](https://wpglobus.com/product/wpglobus-header-images/).
 
 = WPGlobus allows you to: =
 
@@ -140,6 +144,11 @@ Yes. TIV Globus reads the same storage format as WPGlobus, so your existing tran
 No. TIV Globus works on any site - with or without WooCommerce. Get it on [wpglobus.com](https://wpglobus.com/product/tiv-globus/).
 
 == Changelog ==
+
+= 3.0.9 =
+* Security: A visitor who is not logged in could store text in a post's editing language, which could then run as a script for an editor who opens that post in the block editor (with the WPGlobus Switcher set to show the language code). The editing language is now stored only for users who can edit that post, and only if it is one of the site's languages. CVE-2026-147722, reported by Wordfence.
+* Security: Saving the block editor switcher option and the WPGlobus settings in the Customizer now requires a security token, and only the expected settings are saved.
+* Tested up to: 7.2
 
 = 3.0.8 =
 * Security: Any logged-in user (including subscribers) could change the site language and the WPGlobus settings of custom fields. These requests now require administrator rights and a security token. CVE-2026-137355, reported by Wordfence.

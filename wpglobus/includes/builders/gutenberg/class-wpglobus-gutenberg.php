@@ -509,6 +509,7 @@ class WPGlobus_Gutenberg extends WPGlobus_Builder {
 			'version'              => WPGLOBUS_VERSION,
 			'versionGutenberg'     => $version_gutenberg,
 			'wpglobusAjax'         => WPGLOBUS_AJAX,
+			'nonce'                => wp_create_nonce( WPGlobus::AJAX_NONCE_ACTION ), // @since 3.0.9
 			'context'              => WPGlobus::Config()->builder->get( 'context' ),
 			'tabs'                 => $tabs,
 			'language'             => $this->language,

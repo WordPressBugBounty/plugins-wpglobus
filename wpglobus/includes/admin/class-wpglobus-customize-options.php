@@ -565,6 +565,9 @@ if ( ! class_exists( 'WPGlobus_Customize_Options' ) ) :
 				wp_send_json_error( $response );
 			}
 
+			// @since 3.0.9 Nonce (CSRF).
+			check_ajax_referer( WPGlobus::AJAX_NONCE_ACTION );
+
 			switch ( $order['action'] ) {
 				case 'wpglobus_customize_save':
 					/**
@@ -602,8 +605,25 @@ if ( ! class_exists( 'WPGlobus_Customize_Options' ) ) :
 								}
 								$options[ $key ] = $value;
 								break;
-							default:
-								$options[ $key ] = $value;
+							/**
+							 * The other settings the Customizer sends. Any other key is ignored.
+							 *
+							 * @since 3.0.9 Was: any key, unsanitized.
+							 */
+							case 'enabled_languages':
+							case 'post_type':
+								$clean = array();
+								foreach ( (array) $value as $item => $flag ) {
+									$clean[ sanitize_text_field( $item ) ] = sanitize_text_field( $flag );
+								}
+								$options[ $key ] = $clean;
+								break;
+							case 'show_flag_name':
+								$options[ $key ] = sanitize_text_field( $value );
+								break;
+							case 'css_editor':
+								$options[ $key ] = wp_strip_all_tags( $value );
+								break;
 						endswitch;
 
 					}
@@ -1638,6 +1658,7 @@ if ( ! class_exists( 'WPGlobus_Customize_Options' ) ) :
 					'config'                    => WPGlobus::Config(),
 					'ajaxurl'                   => admin_url( 'admin-ajax.php' ),
 					'process_ajax'              => __CLASS__ . '_process_ajax',
+					'nonce'                     => wp_create_nonce( WPGlobus::AJAX_NONCE_ACTION ), // @since 3.0.9
 					'editLink'                  => admin_url() . 'admin.php?page=' . WPGlobus::LANGUAGE_EDIT_PAGE . '&action=edit&lang={{language}}"',
 					'settings'                  => self::$settings,
 					'sections'                  => self::$sections,

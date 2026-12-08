@@ -3,7 +3,7 @@
         'name' => 'wpglobus/wpglobus',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'f605a1874686dc23c3cd8a42d9379562250ed5b7',
+        'reference' => '1e433d1f2bcf4f81ce5117988ec730360496c610',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'wpglobus/wpglobus' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'f605a1874686dc23c3cd8a42d9379562250ed5b7',
+            'reference' => '1e433d1f2bcf4f81ce5117988ec730360496c610',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
