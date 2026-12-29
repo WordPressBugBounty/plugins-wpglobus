@@ -4,7 +4,7 @@ Tags: WPGlobus, localization, multilanguage, multilingual, translate
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.9
+Stable tag: 3.0.10
 License: GPL-3.0-or-later
 License URI: https://spdx.org/licenses/GPL-3.0-or-later.html
 
@@ -144,6 +144,13 @@ Yes. TIV Globus reads the same storage format as WPGlobus, so your existing tran
 No. TIV Globus works on any site - with or without WooCommerce. Get it on [wpglobus.com](https://wpglobus.com/product/tiv-globus/).
 
 == Changelog ==
+
+= 3.0.10 =
+* Security: The Clean-up Tool is hardened to prevent malicious use.
+* Fix: The Clean-up Tool no longer reports an error for records whose content did not need to change.
+* Fix: The `load_textdomain_mofile` filter now runs once, not twice, when WPGlobus loads its translations.
+* Fix: No PHP 8.2+ deprecation notice from the language selector settings on the WPGlobus settings page.
+* Tested up to: 7.2
 
 = 3.0.9 =
 * Security: A visitor who is not logged in could store text in a post's editing language, which could then run as a script for an editor who opens that post in the block editor (with the WPGlobus Switcher set to show the language code). The editing language is now stored only for users who can edit that post, and only if it is one of the site's languages. CVE-2026-147722, reported by Wordfence.

@@ -573,6 +573,7 @@ class WPGlobus_Config {
 		 *
 		 * @since 1.9.10
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter, applied as load_plugin_textdomain() does.
 		$locale = apply_filters( 'plugin_locale', is_admin() ? get_user_locale() : get_locale(), $domain );
 
 		/**
@@ -589,11 +590,11 @@ class WPGlobus_Config {
 
 		/**
 		 * To force loading from a different place, use the `load_textdomain_mofile` filter.
+		 * load_textdomain() applies it.
 		 *
 		 * @since 2.10.5
+		 * @since 3.0.10 Not applied here, so it runs only once.
 		 */
-		$mofile = apply_filters( 'load_textdomain_mofile', $mofile, $domain );
-
 		load_textdomain( $domain, $mofile );
 	}
 

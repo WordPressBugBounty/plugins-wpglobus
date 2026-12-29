@@ -10,114 +10,116 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$debug_info_theme = '';
+return ( function () {
 
-$theme = wp_get_theme();
+	$debug_info_theme = '';
 
-$theme_caption = 'Active theme';
-$params        = array(
-	'Name',
-	'ThemeURI',
-	'Description',
-	'Author',
-	'AuthorURI',
-	'Version',
-	'Template',
-	#'Status',
-	#'Tags',
-	'TextDomain',
-	#'DomainPath'
-);
+	$theme = wp_get_theme();
 
-/**
- * Initialize here so it's not undefined below.
- *
- * @since 3.0.0
- */
-$parent_theme_caption = '';
+	$theme_caption = 'Active theme';
+	$params        = array(
+		'Name',
+		'ThemeURI',
+		'Description',
+		'Author',
+		'AuthorURI',
+		'Version',
+		'Template',
+		#'Status',
+		#'Tags',
+		'TextDomain',
+		#'DomainPath'
+	);
 
-$parent_template = $theme->get( 'Template' );
-if ( ! empty( $parent_template ) ) {
-	$parent_theme         = wp_get_theme( get_template() );
-	$parent_theme_caption = 'Parent theme';
+	/**
+	 * Initialize here so it's not undefined below.
+	 *
+	 * @since 3.0.0
+	 */
+	$parent_theme_caption = '';
 
-	$theme_caption .= ' (child theme)';
-}
+	$parent_template = $theme->get( 'Template' );
+	if ( ! empty( $parent_template ) ) {
+		$parent_theme         = wp_get_theme( get_template() );
+		$parent_theme_caption = 'Parent theme';
 
-/**
- * Check compatibility.
- *
- * @since 1.9.14 with WPML.
- */
-$compatibility = array(
-	'wpml' => array(
-		'caption'   => 'Config file',
-		'file_name' => 'wpml-config.xml',
-		'file'      => '',
-		'compat'    => false,
-	),
-);
-
-/**
- * Class
- *
- * @since 2.2.32.
- */
-$theme_info_spec_class = 'hidden';
-if ( WPGlobus_WP::get_http_get_parameter( 'config-file' ) ) {
-	$theme_info_spec_class = '';
-}
-
-/**
- * Theme compatibility.
- */
-$_compats = $compatibility;
-
-$theme_compats = array();
-
-foreach ( $compatibility as $_id => $_value ) {
-
-	$_file = get_stylesheet_directory() . '/' . $_value['file_name'];
-
-	if ( file_exists( $_file ) ) {
-		$_compats[ $_id ]['compat'] = true;
-		$_compats[ $_id ]['file']   = $_file;
-		$_compats[ $_id ]['link']   = add_query_arg( array(
-			'file'  => $_value['file_name'],
-			'theme' => $theme->get_stylesheet(),
-		), admin_url( 'theme-editor.php' ) );
+		$theme_caption .= ' (child theme)';
 	}
-}
 
-$theme_compats = $_compats;
+	/**
+	 * Check compatibility.
+	 *
+	 * @since 1.9.14 with WPML.
+	 */
+	$compatibility = array(
+		'wpml' => array(
+			'caption'   => 'Config file',
+			'file_name' => 'wpml-config.xml',
+			'file'      => '',
+			'compat'    => false,
+		),
+	);
 
-/**
- * Parent theme compatibility.
- */
-if ( ! empty( $parent_template ) ) {
+	/**
+	 * Class
+	 *
+	 * @since 2.2.32.
+	 */
+	$theme_info_spec_class = 'hidden';
+	if ( WPGlobus_WP::get_http_get_parameter( 'config-file' ) ) {
+		$theme_info_spec_class = '';
+	}
 
+	/**
+	 * Theme compatibility.
+	 */
 	$_compats = $compatibility;
 
-	$parent_compats = array();
+	$theme_compats = array();
 
 	foreach ( $compatibility as $_id => $_value ) {
 
-		$_file = get_template_directory() . '/' . $_value['file_name'];
+		$_file = get_stylesheet_directory() . '/' . $_value['file_name'];
 
 		if ( file_exists( $_file ) ) {
 			$_compats[ $_id ]['compat'] = true;
 			$_compats[ $_id ]['file']   = $_file;
 			$_compats[ $_id ]['link']   = add_query_arg( array(
 				'file'  => $_value['file_name'],
-				'theme' => $parent_template,
+				'theme' => $theme->get_stylesheet(),
 			), admin_url( 'theme-editor.php' ) );
 		}
 	}
 
-	$parent_compats = $_compats;
-}
+	$theme_compats = $_compats;
 
-ob_start();
+	/**
+	 * Parent theme compatibility.
+	 */
+	if ( ! empty( $parent_template ) ) {
+
+		$_compats = $compatibility;
+
+		$parent_compats = array();
+
+		foreach ( $compatibility as $_id => $_value ) {
+
+			$_file = get_template_directory() . '/' . $_value['file_name'];
+
+			if ( file_exists( $_file ) ) {
+				$_compats[ $_id ]['compat'] = true;
+				$_compats[ $_id ]['file']   = $_file;
+				$_compats[ $_id ]['link']   = add_query_arg( array(
+					'file'  => $_value['file_name'],
+					'theme' => $parent_template,
+				), admin_url( 'theme-editor.php' ) );
+			}
+		}
+
+		$parent_compats = $_compats;
+	}
+
+	ob_start();
 ?>
 	<a name="current-theme"></a>
 	<table class="active_theme" cellspacing="10">
@@ -256,6 +258,7 @@ if ( ! empty( $parent_theme ) ) {
 	</table>
 	<?php
 }
-$debug_info_theme = ob_get_clean();
+	$debug_info_theme = ob_get_clean();
 
-return $debug_info_theme;
+	return $debug_info_theme;
+} )();

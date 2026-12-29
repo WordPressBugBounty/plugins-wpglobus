@@ -435,8 +435,16 @@ if ( ! class_exists( 'WPGlobus_Clean' ) ) :
 
 						$serialized = false;
 						if ( is_serialized( $value ) ) {
+							/**
+							 * Never create objects from stored data.
+							 * text_filter() changes only strings, so an array or an object has nothing to clean.
+							 */
+							// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged
+							$value = @unserialize( $value, array( 'allowed_classes' => false ) );
+							if ( ! is_string( $value ) ) {
+								continue;
+							}
 							$serialized = true;
-							$value      = maybe_unserialize( $value );
 						}
 
 						$converted = WPGlobus_Core::text_filter( $value, WPGlobus::Config()->default_language, WPGlobus::RETURN_EMPTY );
@@ -445,8 +453,14 @@ if ( ! class_exists( 'WPGlobus_Clean' ) ) :
 							self::log( $table, $record_id, $value, $converted );
 						}
 
-						if ( $serialized ) {
-							$converted = maybe_serialize( $converted );
+						/**
+						 * Store the result as a serialized string when the value was serialized,
+						 * or when the result only looks serialized: it must never turn into
+						 * an object or an array when read back.
+						 */
+						if ( $serialized || is_serialized( $converted ) ) {
+							// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+							$converted = serialize( $converted );
 						}
 
 						$sql_update = $wpdb->prepare( "UPDATE %i SET %i = %s WHERE %i = %d", $table, $include_field, $converted, $field_id, $record_id );
@@ -459,7 +473,8 @@ if ( ! class_exists( 'WPGlobus_Clean' ) ) :
 						// FALSE POSITIVE: $sql_update is prepared above!
 						// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 						$_update_successful = $wpdb->query( $sql_update );
-						if ( ! $_update_successful ) {
+						// 0 = the value did not change; only false is an error.
+						if ( false === $_update_successful ) {
 							$result = false;
 							break;
 						}

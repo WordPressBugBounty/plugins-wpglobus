@@ -24,12 +24,12 @@ if ( is_admin() ) {
 	add_filter( 'get_the_terms', array( 'WPGlobus_Filters', 'filter__get_the_terms' ), 0 );
 }
 
-$_GET_wpglobus = WPGlobus_WP::get_http_get_parameter( 'wpglobus' );
+$wpglobus_get_param = WPGlobus_WP::get_http_get_parameter( 'wpglobus' );
 
 /**
  * Filter @see wp_get_object_terms()
  */
-if ( ! $_GET_wpglobus || 'off' !== $_GET_wpglobus ) {
+if ( ! $wpglobus_get_param || 'off' !== $wpglobus_get_param ) {
 	add_filter( 'wp_get_object_terms', array( 'WPGlobus_Filters', 'filter__wp_get_object_terms' ), 0 );
 }
 
@@ -41,7 +41,7 @@ if ( ! $_GET_wpglobus || 'off' !== $_GET_wpglobus ) {
  * @since 1.6.4
  */
 if (
-	( ! $_GET_wpglobus || 'off' !== $_GET_wpglobus )
+	( ! $wpglobus_get_param || 'off' !== $wpglobus_get_param )
 	&& is_admin()
 	&& WPGlobus_WP::is_pagenow( 'post.php' )
 ) {
@@ -71,7 +71,7 @@ if (
  * @since 1.7.0
  */
 if (
-	( ! $_GET_wpglobus || 'off' !== $_GET_wpglobus )
+	( ! $wpglobus_get_param || 'off' !== $wpglobus_get_param )
 	&& is_admin()
 	&& WPGlobus_WP::is_pagenow( 'post.php' )
 ) {

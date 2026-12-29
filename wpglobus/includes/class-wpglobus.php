@@ -3906,6 +3906,7 @@ class WPGlobus {
 									 *
 									 * @since 1.9.17
 									 */
+									// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter, applied as the classic editor does.
 									echo esc_html( apply_filters( 'enter_title_here',
 											esc_html__( 'Enter title here', 'wpglobus' ), $post ) );
 									?>

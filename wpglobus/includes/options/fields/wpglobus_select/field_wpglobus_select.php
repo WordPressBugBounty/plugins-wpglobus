@@ -18,6 +18,20 @@ if ( ! class_exists( 'WPGlobusOptions_wpglobus_select' ) ) {
 	class WPGlobusOptions_wpglobus_select {
 
 		/**
+		 * Field.
+		 *
+		 * @var array
+		 */
+		public $field = array();
+
+		/**
+		 * Value.
+		 *
+		 * @var string|array
+		 */
+		public $value = '';
+
+		/**
 		 * Field Constructor.
 		 *
 		 * @param array        $field
@@ -43,55 +57,10 @@ if ( ! class_exists( 'WPGlobusOptions_wpglobus_select' ) ) {
 		 * @since
 		 */
 		public function render() {
-			/* @var array $parent_args */
-			//$parent_args = $this->parent->args;
-
 			$sortable = ( isset( $this->field['sortable'] ) && $this->field['sortable'] ) ? ' select2-sortable"' : '';
 
 			if ( ! empty( $sortable ) ) { // Dummy proofing  :P.
 				$this->field['multi'] = true;
-			}
-
-			if ( ! empty( $this->field['data'] ) && empty( $this->field['options'] ) ) {
-				if ( empty( $this->field['args'] ) ) {
-					$this->field['args'] = array();
-				}
-
-				if ( 'elusive-icons' === $this->field['data'] || 'elusive-icon' === $this->field['data'] || 'elusive' === $this->field['data'] ) {
-					$icons_file = dirname( __FILE__ ) . '/elusive-icons.php';
-					/**
-					 * Filter 'redux-font-icons-file}'
-					 *
-					 * @since 1.2.2
-					 *
-					 * @param array $icon_file File for the icons
-					 */
-					$icons_file = apply_filters( 'redux-font-icons-file', $icons_file );
-
-					/**
-					 * Filter 'redux/{opt_name}/field/font/icons/file'
-					 *
-					 * @since 1.2.2
-					 *
-					 * @param array $icon_file File for the icons
-					 */
-					$icons_file = apply_filters( "redux/{$parent_args['opt_name']}/field/font/icons/file", $icons_file );
-					if ( file_exists( $icons_file ) ) {
-						require_once $icons_file;
-					}
-				}
-
-				/**
-				 * Undefined parent?
-				 *
-				 * @noinspection PhpUndefinedFieldInspection
-				 */
-				$this->field['options'] =
-					$this->parent->get_wordpress_data( $this->field['data'], $this->field['args'] );
-			}
-
-			if ( ! empty( $this->field['data'] ) && ( 'elusive-icons' === $this->field['data'] || 'elusive-icon' === $this->field['data'] || 'elusive' === $this->field['data'] ) ) {
-				$this->field['class'] .= ' font-icons';
 			}
 
 			if ( ! empty( $this->field['options'] ) ) {
